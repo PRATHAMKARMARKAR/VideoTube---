@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════
+   VIDEOTUBE — THEME SYSTEM
+   Three themes: dark (default) | light | neon (cyber-inspired)
+   Applied via data-theme on <html>
+═══════════════════════════════════════════════════════════════ */
+
+/* ── Base reset ────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+body { font-family: 'Inter', sans-serif; }
+
+/* ═══════════════════════════════════════════════════════════════
+   THEME VARIABLES
+═══════════════════════════════════════════════════════════════ */
+
+/* DARK (default) */
+:root,
+[data-theme="dark"] {
+  --bg-base:       #09090b;
+  --bg-surface:    #18181b;
+  --bg-elevated:   #27272a;
+  --bg-input:      #09090b;
+  --border-color:  rgba(255,255,255,0.08);
+  --text-primary:  #f4f4f5;
+  --text-secondary:#a1a1aa;
+  --text-muted:    #52525b;
+  --accent:        #ef4444;
+  --accent-hover:  #dc2626;
+  --accent-subtle: rgba(239,68,68,0.12);
+  --glow-val:      transparent;
+  --nav-bg:        rgba(9,9,11,0.88);
+}
+
+/* LIGHT */
+[data-theme="light"] {
+  --bg-base:       #f5f5f5;
+  --bg-surface:    #ffffff;
+  --bg-elevated:   #ebebeb;
+  --bg-input:      #ebebeb;
+  --border-color:  rgba(0,0,0,0.10);
+  --text-primary:  #111111;
+  --text-secondary:#555555;
+  --text-muted:    #999999;
+  --accent:        #e5202a;
+  --accent-hover:  #c41820;
+  --accent-subtle: rgba(229,32,42,0.08);
+  --glow-val:      transparent;
+  --nav-bg:        rgba(245,245,245,0.92);
+}
+
+/* NEON */
+[data-theme="neon"] {
+  --bg-base:       #04040f;
+  --bg-surface:    #0a0a1e;
+  --bg-elevated:   #0f0f2d;
+  --bg-input:      #07071a;
+  --border-color:  rgba(0,255,255,0.12);
+  --text-primary:  #e0f7ff;
+  --text-secondary:#7ecfea;
+  --text-muted:    #3a5a6a;
+  --accent:        #00f0ff;
+  --accent-hover:  #ff00c8;
+  --accent-subtle: rgba(0,240,255,0.10);
+  --glow-val:      0 0 20px rgba(0,240,255,0.5);
+  --nav-bg:        rgba(4,4,15,0.92);
+}
+
+/* Neon grid background */
+[data-theme="neon"] body {
+  background-image:
+    linear-gradient(rgba(0,240,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,240,255,0.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TAILWIND v4 — @theme inline
+   Maps CSS vars → Tailwind utility classes
+   Usage:  bg-t-bg  text-t-text  border-t-line  etc.
+═══════════════════════════════════════════════════════════════ */
+@theme inline {
+  --color-t-bg:      var(--bg-base);
+  --color-t-card:    var(--bg-surface);
+  --color-t-raised:  var(--bg-elevated);
+  --color-t-field:   var(--bg-input);
+  --color-t-line:    var(--border-color);
+  --color-t-text:    var(--text-primary);
+  --color-t-dim:     var(--text-secondary);
+  --color-t-faint:   var(--text-muted);
+  --color-t-accent:  var(--accent);
+  --color-t-hl:      var(--accent-hover);
+  --color-t-wash:    var(--accent-subtle);
+  --color-t-nav:     var(--nav-bg);
+}
+
+/* ── Nav blur util ────────────────────────────────────────── */
+.t-nav {
+  background-color: var(--nav-bg);
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+[data-theme="neon"] .t-nav {
+  box-shadow: 0 1px 24px rgba(0,240,255,0.12);
+  border-bottom-color: rgba(0,240,255,0.25);
+}
+
+/* ── Neon button glow ─────────────────────────────────────── */
+[data-theme="neon"] .btn-accent {
+  background: linear-gradient(135deg, #00f0ff, #6600ff) !important;
+  color: #000 !important;
+  font-weight: 800;
+  box-shadow: 0 0 18px rgba(0,240,255,0.55);
+}
+[data-theme="neon"] .btn-accent:hover {
+  background: linear-gradient(135deg, #ff00c8, #00f0ff) !important;
+  box-shadow: 0 0 28px rgba(255,0,200,0.6);
+}
+
+/* ── Card glow in neon ─────────────────────────────────────── */
+[data-theme="neon"] .t-card-glow:hover {
+  box-shadow: 0 0 20px rgba(0,240,255,0.25), 0 8px 32px rgba(0,0,0,0.5) !important;
+  border-color: rgba(0,240,255,0.5) !important;
+}
+
+/* ── Accent text glow in neon ─────────────────────────────── */
+[data-theme="neon"] .t-glow-text {
+  text-shadow: 0 0 10px var(--accent), 0 0 25px var(--accent);
+}
+
+/* ── Neon input glow ──────────────────────────────────────── */
+[data-theme="neon"] input:focus,
+[data-theme="neon"] textarea:focus {
+  box-shadow: 0 0 0 2px rgba(0,240,255,0.2);
+}
+
+/* ── Light theme card shadow ──────────────────────────────── */
+[data-theme="light"] .t-card-glow:hover {
+  box-shadow: 0 12px 40px rgba(0,0,0,0.10) !important;
+}
+
+/* ── Smooth theme transitions ─────────────────────────────── */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.25s;
+  transition-timing-function: ease;
+}
+/* Don't slow down transforms/animations */
+.animate-spin, .animate-pulse,
+[class*="transition-"], [class*="duration-"],
+[class*="transform"], [class*="translate"],
+[class*="scale"], [class*="rotate"] {
+  transition-property: unset;
+  transition-duration: unset;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg-elevated); border-radius: 99px; }
